@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-TEC Education Kuthuparamba - Review</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7}
+.header{background:#073763;color:#fff;text-align:center;padding:28px 15px 70px}
+.logo{font-size:42px;font-weight:900;font-style:italic}
+.logo span{color:#ff2b2b}
+.branch{display:inline-block;background:#e60012;padding:6px 28px;border-radius:5px;font-weight:800;letter-spacing:2px;margin:10px 0}
+.header h1{margin:8px 0;font-size:28px}
+.header a{color:#fff}
+.card{background:#fff;max-width:560px;margin:-50px auto 30px;border-radius:22px;padding:25px 20px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+h3{text-align:center;margin:22px 0 14px}
+.options{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button.option{background:#fff;border:1px solid #d7dee8;border-radius:30px;padding:11px 16px;font-size:15px;cursor:pointer}
+button.option.selected{background:#073763;color:#fff;border-color:#073763}
+.start{width:100%;background:#e60012;color:#fff;border:0;border-radius:12px;padding:17px;font-size:19px;font-weight:800;margin-top:28px;cursor:pointer}
+.google{display:block;text-align:center;margin-top:18px;color:#222}
+#result{display:none;background:#f3f7ff;border:1px solid #c9dcff;padding:15px;border-radius:12px;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo">G<span>-</span>TEC</div>
+<div>EDUCATION</div>
+<div class="branch">KUTHUPARAMBA</div>
+<h1>How was your course?</h1>
+<div>G-TEC Education, Kuthuparamba · <a href="tel:+919961885656">+91 99618 85656</a></div>
+</div>
+<div class="card">
+<h3>Which course? (choose one or more)</h3>
+<div class="options" id="courses">
+<button class="option">📊 SAP</button>
+<button class="option">🧾 Tally</button>
+<button class="option">📣 Digital Marketing</button>
+<button class="option">📁 Accounting</button>
+<button class="option">🎬 Multimedia</button>
+<button class="option">🖥️ Computer</button>
+<button class="option">🛋️ Interior Design</button>
+<button class="option">📱 Mobile Tech</button>
+</div>
+<h3>Have you finished it?</h3>
+<div class="options" id="status">
+<button class="option">🎓 Yes, completed</button>
+<button class="option">📖 Still studying</button>
+</div>
+<h3>What was good? (choose one or more)</h3>
+<div class="options" id="good">
+<button class="option">👩‍🏫 Clear teaching</button>
+<button class="option">💬 Doubts cleared</button>
+<button class="option">🛠️ Practical</button>
+<button class="option">🎤 Interview tips</button>
+<button class="option">😊 Friendly</button>
+<button class="option">💼 Placement help</button>
+<button class="option">⏰ Flexible timing</button>
+<button class="option">🖥️ Good lab</button>
+<button class="option">💰 Fair fees</button>
+<button class="option">💪 Confidence</button>
+</div>
+<button class="start" onclick="startReview()">Start my review</button>
+<div id="result"></div>
+<a class="google" href="https://maps.app.goo.gl/YXbKTx3kzvbSzu4b7?g_st=ic" target="_blank">Or write it yourself on Google</a>
+</div>
+<script>
+document.querySelectorAll('.options').forEach(group=>{
+group.addEventListener('click',e=>{
+if(!e.target.classList.contains('option')) return;
+if(group.id==='status'){group.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));}
+e.target.classList.toggle('selected');
+});
+});
+function selected(id){return [...document.querySelectorAll('#'+id+' .selected')].map(b=>b.innerText.replace(/^[^\w]+/,'').trim());}
+function startReview(){
+const courses=selected('courses');
+const status=selected('status')[0]||'';
+const good=selected('good');
+if(!courses.length){alert('Please choose your course');return;}
+let review=`I ${status.includes('completed')?'completed':'am studying'} ${courses.join(' and ')} at G-TEC Education Kuthuparamba. `;
+if(good.length){review+=`The best part was ${good.join(', ').toLowerCase()}. `;}
+review+=`Good experience overall. I recommend G-TEC Kuthuparamba to students looking for job-oriented courses.`;
+const box=document.getElementById('result');
+box.style.display='block';
+box.innerText=review;
+navigator.clipboard.writeText(review).then(()=>{
+alert('Review copied. Now paste it on Google and give 5 stars.');
+window.open('https://maps.app.goo.gl/YXbKTx3kzvbSzu4b7?g_st=ic','_blank');
+});
+}
+</script>
+</body>
+</html>
